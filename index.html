@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City Care Hospital</title>
+<style>
+:root{--blue:#0b5ed7;--dark:#0a2a5e;--light:#eaf2ff;--white:#fff;--text:#1d2b44;--muted:#5b6b86;--red:#d93025}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--text);background:var(--white);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:70px 0}
+h2{font-size:2rem;color:var(--dark);margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:34px;max-width:560px}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:600;padding:12px 24px;border-radius:8px;background:var(--blue);color:#fff;transition:background .2s}
+.btn:hover{background:var(--dark)}
+.btn.ghost{background:transparent;border:2px solid #fff}
+.btn.ghost:hover{background:#fff;color:var(--dark)}
+.btn.red{background:var(--red)}.btn.red:hover{background:#a31f17}
+:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+
+header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 1px 8px rgba(10,42,94,.12)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;font-size:1.25rem;color:var(--blue);display:flex;align-items:center;gap:8px}
+.logo b{display:grid;place-items:center;width:32px;height:32px;background:var(--blue);color:#fff;border-radius:8px}
+nav ul{display:flex;gap:22px;list-style:none;align-items:center}
+nav a{font-weight:500;color:var(--dark)}nav a:hover{color:var(--blue)}
+#menuBtn{display:none;background:none;border:0;font-size:1.8rem;cursor:pointer;color:var(--dark)}
+
+.hero{background:linear-gradient(120deg,var(--dark),var(--blue));color:#fff;padding:90px 0}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:3rem;line-height:1.15;margin-bottom:14px}
+.hero p{font-size:1.1rem;opacity:.92;margin-bottom:26px;max-width:480px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{background:rgba(255,255,255,.12);border-radius:12px;padding:20px;text-align:center}
+.stat strong{display:block;font-size:2rem}
+
+.about{background:var(--light)}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about ul{list-style:none;margin-top:14px}
+.about li{padding:6px 0 6px 28px;position:relative}
+.about li::before{content:"✔";position:absolute;left:0;color:var(--blue);font-weight:700}
+.about .box{background:#fff;border-radius:14px;padding:28px;border-left:6px solid var(--blue);box-shadow:0 6px 20px rgba(10,42,94,.08)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:#fff;border:1px solid #d9e5fa;border-radius:14px;padding:24px;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 8px 22px rgba(11,94,215,.15);transform:translateY(-3px)}
+.ico{font-size:2rem;margin-bottom:8px}
+.card h3{color:var(--dark);margin-bottom:4px}
+.card p{color:var(--muted);font-size:.95rem}
+
+.dept{cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.dept.active{background:var(--blue);color:#fff}.dept.active h3,.dept.active p{color:#fff}
+.doc{text-align:center;padding:0;overflow:hidden}
+.doc svg{width:100%;height:170px;display:block}
+.doc .info{padding:16px}
+.tag{display:inline-block;background:var(--light);color:var(--blue);font-size:.8rem;font-weight:600;border-radius:20px;padding:2px 12px;margin:6px 0 10px}
+.doc .btn{padding:8px 18px;font-size:.9rem}
+#reset{display:none;margin-bottom:18px}
+
+.services{background:var(--light)}
+
+.book .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
+form{background:#fff;border:1px solid #d9e5fa;border-radius:14px;padding:28px;box-shadow:0 6px 20px rgba(10,42,94,.08)}
+label{display:block;font-weight:600;margin:14px 0 6px;color:var(--dark)}
+label:first-of-type{margin-top:0}
+input,select{width:100%;padding:12px;border:1.5px solid #bcd0f0;border-radius:8px;font:inherit}
+input:focus,select:focus{border-color:var(--blue);outline:none}
+.err{color:var(--red);font-size:.85rem;min-height:1.1em}
+form .btn{width:100%;margin-top:18px}
+.ok{display:none;background:#e6f6ec;border:1px solid #8fd3a7;color:#14532d;padding:16px;border-radius:10px;margin-top:16px}
+
+.contact .grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+footer{background:var(--dark);color:#cfe0ff;text-align:center;padding:24px 20px;font-size:.9rem}
+
+#sos{position:fixed;right:18px;bottom:18px;z-index:60;box-shadow:0 6px 18px rgba(217,48,37,.5);border-radius:40px;padding:14px 22px}
+.modal{display:none;position:fixed;inset:0;background:rgba(10,42,94,.7);z-index:100;place-items:center;padding:20px}
+.modal.open{display:grid}
+.modal .in{background:#fff;border-radius:14px;padding:30px;max-width:380px;width:100%;text-align:center}
+.modal h3{color:var(--red);font-size:1.5rem;margin-bottom:8px}
+.modal .num{font-size:2rem;font-weight:800;color:var(--dark);margin:10px 0}
+.modal .btn{margin:6px 4px}
+
+@media(max-width:800px){
+ .hero .wrap,.about .wrap,.book .wrap{grid-template-columns:1fr}
+ .hero{padding:60px 0}.hero h1{font-size:2.2rem}
+ section{padding:50px 0}
+ #menuBtn{display:block}
+ nav ul{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:16px 20px 22px;gap:14px;box-shadow:0 8px 14px rgba(10,42,94,.12);align-items:flex-start}
+ nav ul.open{display:flex}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap nav">
+  <a href="#home" class="logo"><b>+</b> City Care Hospital</a>
+  <button id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+  <nav>
+   <ul id="menu">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#departments">Departments</a></li>
+    <li><a href="#doctors">Doctors</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#appointment" class="btn" style="color:#fff;padding:8px 18px">Book appointment</a></li>
+   </ul>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="wrap">
+  <div>
+   <h1>City Care Hospital</h1>
+   <p>Welcome! Trusted, compassionate healthcare for you and your family, with expert doctors and modern facilities, open every day.</p>
+   <div class="cta">
+    <a href="#appointment" class="btn" style="background:#fff;color:var(--dark)">Book appointment</a>
+    <a href="#doctors" class="btn ghost">Meet our doctors</a>
+   </div>
+  </div>
+  <div class="stats">
+   <div class="stat"><strong data-n="25">0</strong>Years of care</div>
+   <div class="stat"><strong data-n="60">0</strong>Expert doctors</div>
+   <div class="stat"><strong data-n="12000">0</strong>Happy patients</div>
+   <div class="stat"><strong>24/7</strong>Emergency</div>
+  </div>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <div class="wrap">
+  <div>
+   <h2>About us</h2>
+   <p>City Care Hospital has served the community for over 25 years. We combine skilled specialists, advanced technology and a caring team so every patient feels safe and heard.</p>
+   <ul>
+    <li>Experienced, certified doctors and nurses</li>
+    <li>Modern diagnostic lab and operation theatres</li>
+    <li>Clear pricing and quick appointments</li>
+   </ul>
+  </div>
+  <div class="box">
+   <h3 style="color:var(--dark)">Our mission</h3>
+   <p style="margin-top:8px">To give every patient affordable, ethical and compassionate treatment, from a first check-up to advanced surgery.</p>
+  </div>
+ </div>
+</section>
+
+<section id="departments">
+ <div class="wrap">
+  <h2>Departments</h2>
+  <p class="sub">Select a department to see its doctors.</p>
+  <div class="grid" id="deptGrid"></div>
+ </div>
+</section>
+
+<section id="doctors" style="background:var(--light)">
+ <div class="wrap">
+  <h2>Our doctors</h2>
+  <p class="sub">Experienced specialists ready to help you.</p>
+  <button class="btn" id="reset">Show all doctors</button>
+  <div class="grid" id="docGrid"></div>
+ </div>
+</section>
+
+<section class="services" id="services" style="background:#fff">
+ <div class="wrap">
+  <h2>Services</h2>
+  <p class="sub">Complete care under one roof.</p>
+  <div class="grid">
+   <div class="card"><div class="ico">🚑</div><h3>Emergency care</h3><p>24/7 ambulance and trauma care.</p></div>
+   <div class="card"><div class="ico">🔬</div><h3>Laboratory</h3><p>Accurate blood tests and reports.</p></div>
+   <div class="card"><div class="ico">🩻</div><h3>Radiology</h3><p>X-ray, CT scan and MRI.</p></div>
+   <div class="card"><div class="ico">💊</div><h3>Pharmacy</h3><p>Medicines available round the clock.</p></div>
+   <div class="card"><div class="ico">🏥</div><h3>In-patient rooms</h3><p>Clean, comfortable private and shared rooms.</p></div>
+   <div class="card"><div class="ico">🩺</div><h3>Health check-ups</h3><p>Full-body packages for all ages.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="book" id="appointment" style="background:var(--light)">
+ <div class="wrap">
+  <div>
+   <h2>Book an appointment</h2>
+   <p class="sub">Fill in the form and we will confirm your slot by phone. For emergencies, use the red Emergency button.</p>
+   <div class="card"><h3>Opening hours</h3><p>Mon–Sat: 8:00 AM – 8:00 PM<br>Sunday: 9:00 AM – 2:00 PM<br>Emergency: 24 hours</p></div>
+  </div>
+  <form id="form" novalidate>
+   <label for="pname">Patient name</label>
+   <input id="pname" type="text" placeholder="Full name" autocomplete="name">
+   <div class="err" id="e1"></div>
+   <label for="phone">Phone number</label>
+   <input id="phone" type="tel" placeholder="10-digit mobile number" inputmode="numeric" autocomplete="tel">
+   <div class="err" id="e2"></div>
+   <label for="doctor">Doctor name</label>
+   <select id="doctor"><option value="">Select doctor</option></select>
+   <div class="err" id="e3"></div>
+   <label for="date">Appointment date</label>
+   <input id="date" type="date">
+   <div class="err" id="e4"></div>
+   <button class="btn" type="submit">Confirm appointment</button>
+   <div class="ok" id="ok" role="status"></div>
+  </form>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="wrap">
+  <h2>Contact us</h2>
+  <p class="sub">We are happy to help.</p>
+  <div class="grid">
+   <div class="card"><div class="ico">📍</div><h3>Address</h3><p>12, Main Road, City Centre,<br>Chennai – 600001</p></div>
+   <div class="card"><div class="ico">📞</div><h3>Phone</h3><p><a href="tel:+914412345678">+91 44 1234 5678</a><br>Emergency: <a href="tel:108">108</a></p></div>
+   <div class="card"><div class="ico">✉️</div><h3>Email</h3><p><a href="mailto:care@citycarehospital.com">care@citycarehospital.com</a></p></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>© <span id="yr"></span> City Care Hospital. All rights reserved.</footer>
+
+<button class="btn red" id="sos">🚨 Emergency</button>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+ <div class="in">
+  <h3 id="mt">Emergency help</h3>
+  <p>If someone is in danger, call now.</p>
+  <div class="num">+91 44 1234 5999</div>
+  <a class="btn red" href="tel:+914412345999">Call hospital</a>
+  <a class="btn" href="tel:108">Call ambulance 108</a>
+  <p style="margin-top:14px"><button class="btn ghost" id="close" style="color:var(--dark);border-color:var(--dark)">Close</button></p>
+ </div>
+</div>
+
+<script>
+const departments=[
+ {n:"Cardiology",i:"❤️",d:"Heart care, ECG, angiography."},
+ {n:"Neurology",i:"🧠",d:"Brain, spine and nerve treatment."},
+ {n:"Pediatrics",i:"🧒",d:"Gentle care for babies and children."},
+ {n:"Orthopedics",i:"🦴",d:"Bones, joints and sports injuries."}
+];
+const doctors=[
+ {n:"Dr. Arjun Kumar",s:"Cardiology",e:"18 yrs experience",c:"#0b5ed7",f:0},
+ {n:"Dr. Priya Raman",s:"Neurology",e:"14 yrs experience",c:"#0a2a5e",f:1},
+ {n:"Dr. Meena Selvam",s:"Pediatrics",e:"12 yrs experience",c:"#1a7fd1",f:1},
+ {n:"Dr. Karthik Varma",s:"Orthopedics",e:"16 yrs experience",c:"#2f6fd6",f:0}
+];
+
+// Drawn doctor photo (SVG). Replace with <img src="doctor1.jpg"> to use real photos.
+const avatar=(d)=>`<svg viewBox="0 0 200 170" role="img" aria-label="Photo of ${d.n}"><rect width="200" height="170" fill="#dbe8ff"/><circle cx="100" cy="62" r="30" fill="#f3c9a5"/><path d="M68 56c4-26 60-26 64 0-14-10-50-10-64 0z" fill="${d.f?'#3b2a20':'#2b2b2b'}"/>${d.f?'<path d="M68 56c-6 24 0 40 6 46M132 56c6 24 0 40-6 46" stroke="#3b2a20" stroke-width="8" fill="none" stroke-linecap="round"/>':''}<path d="M30 170c0-46 30-66 70-66s70 20 70 66z" fill="#fff"/><path d="M82 106l18 26 18-26" fill="${d.c}"/></svg>`;
+
+const dg=document.getElementById('deptGrid'),cg=document.getElementById('docGrid'),sel=document.getElementById('doctor'),reset=document.getElementById('reset');
+dg.innerHTML=departments.map(x=>`<button class="card dept" data-d="${x.n}"><div class="ico">${x.i}</div><h3>${x.n}</h3><p>${x.d}</p></button>`).join('');
+doctors.forEach(d=>sel.add(new Option(`${d.n} (${d.s})`,d.n)));
+
+function showDocs(f){
+ cg.innerHTML=doctors.filter(d=>!f||d.s===f).map(d=>`<div class="card doc">${avatar(d)}<div class="info"><h3>${d.n}</h3><span class="tag">${d.s}</span><p>${d.e}</p><br><button class="btn" data-book="${d.n}">Book now</button></div></div>`).join('');
+ reset.style.display=f?'inline-block':'none';
+ document.querySelectorAll('.dept').forEach(b=>b.classList.toggle('active',b.dataset.d===f));
+}
+showDocs();
+dg.addEventListener('click',e=>{const b=e.target.closest('.dept');if(!b)return;const same=b.classList.contains('active');showDocs(same?null:b.dataset.d);document.getElementById('doctors').scrollIntoView()});
+reset.onclick=()=>showDocs();
+cg.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;sel.value=b.dataset.book;document.getElementById('appointment').scrollIntoView();document.getElementById('pname').focus({preventScroll:true})});
+
+// Mobile menu
+const mb=document.getElementById('menuBtn'),menu=document.getElementById('menu');
+mb.onclick=()=>{const o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'✕':'☰'};
+menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remove('open');mb.textContent='☰';mb.setAttribute('aria-expanded',false)}});
+
+// Number counters
+document.querySelectorAll('[data-n]').forEach(el=>{const t=+el.dataset.n;let c=0;const step=Math.ceil(t/60);const id=setInterval(()=>{c=Math.min(c+step,t);el.textContent=c.toLocaleString()+(c===t?'+':'');if(c===t)clearInterval(id)},25)});
+
+// Appointment form
+const date=document.getElementById('date'),today=new Date();
+const iso=new Date(today.getTime()-today.getTimezoneOffset()*6e4).toISOString().split('T')[0];
+date.min=iso;
+const form=document.getElementById('form'),ok=document.getElementById('ok');
+const set=(id,m)=>{document.getElementById(id).textContent=m;return !m};
+form.addEventListener('submit',e=>{
+ e.preventDefault();ok.style.display='none';
+ const name=document.getElementById('pname').value.trim(),phone=document.getElementById('phone').value.replace(/[\s-]/g,''),doc=sel.value,dt=date.value;
+ const v=[
+  set('e1',name.length<3||!/^[A-Za-z .]+$/.test(name)?'Enter a valid full name.':''),
+  set('e2',!/^(\+91)?[6-9]\d{9}$/.test(phone)?'Enter a valid 10-digit mobile number.':''),
+  set('e3',!doc?'Please select a doctor.':''),
+  set('e4',!dt?'Please choose a date.':dt<iso?'Date cannot be in the past.':'')
+ ];
+ if(v.includes(false))return;
+ const list=(()=>{try{return JSON.parse(localStorage.getItem('ccAppointments')||'[]')}catch(x){return[]}})();
+ list.push({name,phone,doc,dt});
+ try{localStorage.setItem('ccAppointments',JSON.stringify(list))}catch(x){}
+ ok.innerHTML=`<strong>Appointment requested!</strong><br>Thank you, ${name.replace(/</g,'&lt;')}. Your appointment with ${doc} on ${new Date(dt+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})} is booked. We will call ${phone.replace(/</g,'')} to confirm.`;
+ ok.style.display='block';form.reset();
+});
+
+// Emergency pop-up
+const modal=document.getElementById('modal');
+document.getElementById('sos').onclick=()=>{modal.classList.add('open');document.getElementById('close').focus()};
+document.getElementById('close').onclick=()=>modal.classList.remove('open');
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
